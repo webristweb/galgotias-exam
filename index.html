@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galgotias University – Exam Schedule Notice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: #05091a;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(14,42,120,0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(180,130,20,0.18) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .card {
+      position: relative; z-index: 1;
+      background: #fff;
+      width: 100%; max-width: 900px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 0 3px #c8a84b, 0 0 60px rgba(200,168,75,0.18);
+      animation: cardIn 0.65s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity:0; transform:translateY(40px) scale(0.97); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    /* ══════════ HEADER ══════════ */
+    .header { background:#f5f0ea; padding:0; position:relative; overflow:hidden; }
+
+    .header-arc { display:none; }
+
+    .header-main {
+      display:flex; align-items:center;
+      justify-content:space-between; gap:14px;
+      padding:20px 28px 12px; position:relative; z-index:2;
+    }
+    .logo-area { display:flex; align-items:center; gap:14px; }
+    .logo-wrap { flex-shrink:0; }
+    .logo-wrap img {
+      width:90px; height:auto; display:block;
+      filter:drop-shadow(0 2px 5px rgba(100,20,20,0.14));
+    }
+    .logo-text { line-height:1; }
+    .univ-name {
+      font-weight:900; font-size:36px;
+      letter-spacing:3px; color:#8b1212;
+      line-height:1; display:block;
+    }
+    .univ-sub {
+      font-weight:700; font-size:25px;
+      letter-spacing:6px; color:#8b1212;
+      display:block; margin-top:2px;
+    }
+
+    .header-right {
+      display:flex; flex-direction:column;
+      align-items:flex-end; gap:8px; flex-shrink:0;
+    }
+    .exam-badge {
+      background:rgba(139,18,18,0.06);
+      border:2px solid rgba(184,137,42,0.55);
+      border-radius:12px; padding:9px 18px;
+      text-align:center;
+      transition:transform 0.25s;
+    }
+    .exam-badge:hover { transform:scale(1.05); }
+    .exam-badge .bi { font-size:26px; }
+    .exam-badge p {
+      color:#7a1010; font-size:11px; font-weight:800;
+      letter-spacing:2px; margin-top:4px; line-height:1.3;
+    }
+    .date-chips { display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end; }
+    .chip {
+      background:rgba(139,18,18,0.07);
+      border:1px solid rgba(184,137,42,0.5);
+      border-radius:18px; padding:4px 11px;
+      color:#7a1010; font-size:10px; font-weight:700;
+      white-space:nowrap;
+    }
+
+    .header-tagline-row {
+      display:flex; align-items:center;
+      padding:0 28px 14px; position:relative; z-index:2;
+    }
+    .ht-line {
+      flex:1; height:1.5px;
+      background:linear-gradient(90deg,transparent,#b8892a,#c8a84b);
+    }
+    .ht-line.right {
+      background:linear-gradient(90deg,#c8a84b,#b8892a,transparent);
+    }
+    .ht-text {
+      font-size:10.5px; font-weight:700; letter-spacing:2px;
+      color:#4a5568; padding:0 14px; white-space:nowrap;
+    }
+    .header-line {
+      height:5px;
+      background:linear-gradient(90deg,#6e0e0e,#9b2222 20%,#c8a84b 40%,#f5d060 50%,#c8a84b 60%,#9b2222 80%,#6e0e0e);
+    }
+
+    /* ══════════ NOTICE BANNER ══════════ */
+    .notice-banner {
+      background:linear-gradient(90deg,#0c1d5c,#1e3fb0 48%,#0c1d5c);
+      padding:13px 24px;
+      display:flex; align-items:center; gap:12px;
+      border-bottom:3px solid #c8a84b;
+      position:relative; overflow:hidden;
+    }
+    .notice-banner::before {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(255,255,255,0.015) 14px,rgba(255,255,255,0.015) 28px);
+    }
+    .megaphone {
+      background:linear-gradient(135deg,#e63946,#b71c1c);
+      border-radius:10px; padding:8px 13px; font-size:22px;
+      box-shadow:0 4px 14px rgba(230,57,70,0.5);
+      flex-shrink:0; animation:megaShake 2.5s ease-in-out infinite;
+    }
+    @keyframes megaShake {
+      0%,100%{transform:rotate(0);}15%{transform:rotate(-10deg);}
+      30%{transform:rotate(10deg);}45%{transform:rotate(-5deg);}
+      60%{transform:rotate(5deg);}75%{transform:rotate(0);}
+    }
+    .notice-banner h2 {
+      color:#fff; font-weight:900; letter-spacing:3px;
+      text-shadow:0 2px 12px rgba(0,0,0,0.5);
+      font-size:clamp(14px, 3.5vw, 22px);
+    }
+    .notice-banner h2 em { color:#f0c040; font-style:normal; }
+    .live-badge {
+      background:linear-gradient(135deg,#e63946,#c1121f);
+      color:#fff; font-size:9px; font-weight:800;
+      padding:2px 9px; border-radius:18px;
+      letter-spacing:1.5px; margin-left:6px;
+      animation:blink 1.2s ease-in-out infinite; vertical-align:middle;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .pulse-ring {
+      margin-left:auto; flex-shrink:0;
+      width:13px; height:13px;
+      background:#f0c040; border-radius:50%;
+      animation:pulseRing 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%,100%{box-shadow:0 0 0 0 rgba(240,192,64,0.6);}
+      50%{box-shadow:0 0 0 10px rgba(240,192,64,0);}
+    }
+
+    /* ══════════ BODY ══════════ */
+    .body { padding:24px 24px 20px; }
+    .greeting { font-size:15px; font-weight:700; color:#081840; margin-bottom:12px; }
+    .message { font-size:13.5px; color:#2e3848; line-height:1.82; }
+    .message+.message { margin-top:10px; }
+    .hl-date {
+      color:#e63946; font-weight:700; font-size:14.5px;
+      background:rgba(230,57,70,0.07); padding:1px 7px; border-radius:5px;
+    }
+    .hl-mandatory {
+      color:#e63946; font-weight:700;
+      background:rgba(230,57,70,0.09); padding:1px 6px; border-radius:4px;
+    }
+
+    /* ══════════ TABLE — desktop ══════════ */
+    .table-wrapper {
+      overflow-x:auto; margin:22px 0 18px;
+      border-radius:14px;
+      box-shadow:0 6px 26px rgba(10,31,78,0.14);
+      border:2px solid #d0e0f4;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width:100%; border-collapse:collapse; min-width:620px; }
+    thead tr { background:linear-gradient(90deg,#071840,#163a90 50%,#071840); }
+    thead th {
+      color:#f0c040; font-size:10px; font-weight:700;
+      letter-spacing:1.2px; padding:14px 10px;
+      text-align:center; text-transform:uppercase; white-space:nowrap;
+    }
+    tbody tr {
+      border-bottom:1px solid #e0eaf8;
+      transition:background 0.18s;
+    }
+    tbody tr:last-child { border-bottom:none; }
+    tbody tr:nth-child(even) { background:#f3f7ff; }
+    tbody tr:hover { background:#deeaff !important; }
+    tbody td {
+      padding:11px 10px; font-size:12px;
+      color:#1a2a4a; text-align:center; vertical-align:middle;
+    }
+    td.d  { font-weight:700; color:#071840; white-space:nowrap; }
+    td.dy { color:#667; font-size:11.5px; }
+    td.t  { white-space:nowrap; font-weight:600; color:#1a3a8a; font-size:11px; }
+    td.p  { font-weight:800; color:#071840; }
+    td.c  { text-align:left; font-size:11.5px; line-height:1.4; }
+
+    .slot {
+      display:inline-block; padding:3px 12px;
+      border-radius:20px; font-size:11px; font-weight:700;
+    }
+    .s1{background:#e3f2fd;color:#1250c4;border:1.5px solid #90caf9;}
+    .s2{background:#e8f5e9;color:#1e6b24;border:1.5px solid #a5d6a7;}
+    .s3{background:#fff3e0;color:#c24d00;border:1.5px solid #ffcc80;}
+    .s4{background:#fce4ec;color:#ad1457;border:1.5px solid #f48fb1;}
+
+    .zoom-btn {
+      display:inline-flex; align-items:center; gap:6px;
+      background:linear-gradient(135deg,#2d8cff,#1250c4);
+      color:#fff !important; text-decoration:none;
+      padding:6px 13px; border-radius:22px;
+      font-size:11px; font-weight:700;
+      box-shadow:0 3px 12px rgba(45,140,255,0.38);
+      transition:all 0.22s; white-space:nowrap;
+      position:relative; overflow:hidden;
+    }
+    .zoom-btn:hover {
+      transform:translateY(-2px) scale(1.05);
+      box-shadow:0 8px 22px rgba(45,140,255,0.55);
+    }
+
+    /* ══════════ MOBILE CARDS — shown only on small screens ══════════ */
+    .mobile-cards { display:none; margin:18px 0; }
+    .exam-card {
+      background:#fff;
+      border:1.5px solid #dce8f8;
+      border-radius:14px;
+      margin-bottom:12px;
+      overflow:hidden;
+      box-shadow:0 3px 12px rgba(10,31,78,0.09);
+    }
+    .exam-card-header {
+      background:linear-gradient(90deg,#071840,#163a90);
+      padding:10px 14px;
+      display:flex; align-items:center;
+      justify-content:space-between; gap:8px;
+    }
+    .ec-date { color:#f0c040; font-size:12px; font-weight:700; }
+    .ec-day  { color:#b0c8f0; font-size:11px; }
+    .ec-slot { flex-shrink:0; }
+
+    .exam-card-body { padding:12px 14px; }
+    .ec-row {
+      display:flex; gap:6px; margin-bottom:7px;
+      align-items:flex-start;
+    }
+    .ec-label {
+      font-size:10px; font-weight:700; color:#8b9ab8;
+      letter-spacing:0.8px; text-transform:uppercase;
+      min-width:62px; padding-top:1px;
+    }
+    .ec-val { font-size:12.5px; color:#1a2a4a; font-weight:600; line-height:1.4; }
+    .ec-val.time { color:#1a3a8a; font-weight:700; }
+    .ec-val.course { font-size:12px; font-weight:600; }
+    .exam-card-footer {
+      padding:0 14px 12px;
+    }
+    .zoom-btn-full {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      background:linear-gradient(135deg,#2d8cff,#1250c4);
+      color:#fff !important; text-decoration:none;
+      padding:10px; border-radius:10px;
+      font-size:13px; font-weight:700;
+      box-shadow:0 4px 14px rgba(45,140,255,0.38);
+      transition:all 0.22s;
+    }
+    .zoom-btn-full:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(45,140,255,0.5); }
+
+    /* ══════════ NOTICE ITEMS ══════════ */
+    .notices { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+    .ni {
+      display:flex; align-items:flex-start; gap:14px;
+      padding:13px 16px; border-radius:12px; border-left:4px solid;
+      transition:transform 0.2s;
+    }
+    .ni:hover { transform:translateX(3px); }
+    .ni.blue  { background:linear-gradient(135deg,#eef4ff,#f5f8ff); border-color:#2d8cff; }
+    .ni.amber { background:linear-gradient(135deg,#fffbeb,#fff9f0); border-color:#f59e0b; }
+    .ni.green { background:linear-gradient(135deg,#f0fdf4,#f5fff8); border-color:#22c55e; }
+    .ni .ico  { font-size:22px; flex-shrink:0; }
+    .ni p     { font-size:12.5px; color:#2a3a5a; line-height:1.75; }
+    .ni p strong { color:#e63946; }
+    .ni p .ot    { color:#16a34a; font-weight:700; }
+
+    .divider { height:1px; margin:0 24px; background:linear-gradient(90deg,transparent,#d0ddf0,transparent); }
+
+    /* ══════════ FOOTER ══════════ */
+    .footer {
+      background:linear-gradient(160deg,#fff,#f9f4ec 60%,#f3ebe0);
+      border-top:5px solid transparent;
+      border-image:linear-gradient(90deg,#6e0e0e,#c8a84b,#f5d060,#c8a84b,#6e0e0e) 1;
+      padding:0; position:relative; overflow:hidden;
+    }
+    .footer-arc {
+      position:absolute; bottom:0; right:0;
+      width:120px; height:120px;
+      background:linear-gradient(315deg,#6e0e0e,#8b1a1a 45%,transparent 68%);
+      border-top-left-radius:100%; z-index:1; pointer-events:none;
+    }
+    .footer-arc::before {
+      content:''; position:absolute; top:-4px; left:-4px;
+      width:112px; height:112px;
+      border-top-left-radius:100%;
+      border-top:2px solid #c8a84b; border-left:2px solid #c8a84b;
+    }
+    .footer-inner {
+      display:flex; align-items:center;
+      justify-content:space-between; gap:16px;
+      padding:20px 28px; position:relative; z-index:2; flex-wrap:wrap;
+    }
+    .f-left .thanks {
+      font-family:'Great Vibes',cursive;
+      color:#8b1212; font-size:28px; line-height:1;
+    }
+    .f-left .team {
+      color:#8b1212; font-size:13.5px; font-weight:800;
+      letter-spacing:1.5px; margin-top:4px;
+    }
+    .f-left .uni { color:#4a5568; font-size:11px; margin-top:3px; line-height:1.6; }
+
+    .f-right { display:flex; align-items:center; gap:14px; position:relative; z-index:2; }
+    .f-logo-wrap img {
+      width:80px; height:auto; object-fit:contain;
+      filter:drop-shadow(0 2px 6px rgba(100,20,20,0.14));
+    }
+    .credit-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .credit-label {
+      font-size:9px; font-weight:700; letter-spacing:2.5px;
+      color:#9b7a3a; text-transform:uppercase;
+    }
+    .credit {
+      position:relative;
+      background:linear-gradient(135deg,#fff8ee,#fdf3e3);
+      padding:10px 20px 10px 18px; border-radius:10px; overflow:hidden;
+      box-shadow:0 4px 14px rgba(139,18,18,0.12),0 1px 3px rgba(0,0,0,0.07),inset 0 1px 0 rgba(255,255,255,0.9);
+      display:flex; align-items:center; gap:10px; min-width:180px;
+    }
+    .credit::before {
+      content:''; position:absolute; top:0; left:0;
+      width:5px; height:100%;
+      background:linear-gradient(180deg,#8b1212,#c8a84b);
+      border-radius:10px 0 0 10px;
+    }
+    .credit::after {
+      content:''; position:absolute; top:0; left:5px; right:0;
+      height:2px;
+      background:linear-gradient(90deg,#c8a84b,#f5d060,#c8a84b); opacity:0.7;
+    }
+    .credit-icon {
+      width:32px; height:32px;
+      background:linear-gradient(135deg,#8b1212,#c0392b);
+      border-radius:8px; display:flex; align-items:center; justify-content:center;
+      font-size:15px; flex-shrink:0;
+      box-shadow:0 3px 8px rgba(139,18,18,0.3);
+    }
+    .credit-text { line-height:1.2; }
+    .credit-text .designed-by {
+      font-size:9px; font-weight:600; color:#9b7a3a;
+      letter-spacing:1.5px; text-transform:uppercase; display:block;
+    }
+    .credit-text .designer-name {
+      font-size:14px; font-weight:800; color:#8b1212;
+      letter-spacing:0.5px; display:block;
+    }
+
+    /* ══════════ RESPONSIVE BREAKPOINTS ══════════ */
+
+    /* Tablet: 601–860px */
+    @media(max-width:860px){
+      .univ-name { font-size:30px; }
+      .univ-sub  { font-size:21px; letter-spacing:5px; }
+      .logo-wrap img { width:78px; }
+      .header-main { padding:18px 22px 10px; }
+      .header-tagline-row { padding:0 22px 13px; }
+      .body { padding:20px 20px 18px; }
+      .footer-inner { padding:18px 22px; }
+    }
+
+    /* Mobile: ≤600px — show cards, hide table */
+    @media(max-width:600px){
+      body { padding:12px 8px; align-items:flex-start; }
+
+      .card { border-radius:16px; }
+
+      /* Header stacks logo+name, hides badge/chips */
+      .header-main {
+        flex-direction:column; align-items:flex-start;
+        padding:16px 18px 8px;
+      }
+      .logo-area { gap:12px; }
+      .logo-wrap img { width:66px; }
+      .univ-name { font-size:24px; letter-spacing:2px; }
+      .univ-sub  { font-size:17px; letter-spacing:4px; }
+      .header-right { display:none; }  /* hide exam badge on mobile */
+      .header-tagline-row { padding:0 18px 12px; }
+      .ht-text { font-size:9px; letter-spacing:1.5px; padding:0 10px; }
+
+      /* Notice banner */
+      .notice-banner { padding:11px 16px; gap:10px; }
+      .megaphone { padding:7px 11px; font-size:18px; }
+      .live-badge { display:none; }
+      .pulse-ring { display:none; }
+
+      /* Body */
+      .body { padding:16px 14px 14px; }
+      .greeting { font-size:14px; }
+      .message { font-size:13px; }
+      .hl-date { font-size:13.5px; }
+
+      /* Desktop table hidden, mobile cards shown */
+      .table-wrapper { display:none; }
+      .mobile-cards  { display:block; }
+
+      /* Notice items */
+      .ni { padding:11px 13px; gap:11px; }
+      .ni .ico { font-size:19px; }
+      .ni p { font-size:12px; }
+
+      /* Footer */
+      .footer-inner {
+        flex-direction:column; align-items:flex-start;
+        padding:16px 18px; gap:14px;
+      }
+      .f-right { width:100%; justify-content:space-between; }
+      .f-logo-wrap img { width:64px; }
+      .credit { min-width:0; flex:1; }
+      .credit-text .designer-name { font-size:13px; }
+      .footer-arc { width:90px; height:90px; }
+      .footer-arc::before { width:84px; height:84px; }
+    }
+
+    /* Very small: ≤380px */
+    @media(max-width:380px){
+      .univ-name { font-size:21px; }
+      .univ-sub  { font-size:15px; letter-spacing:3px; }
+      .logo-wrap img { width:58px; }
+      .notice-banner h2 { font-size:13px; letter-spacing:1.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-main">
+      <div class="logo-area">
+        <div class="logo-wrap"><img src="Galgotia.png" alt="Galgotias University"/></div>
+        <div class="logo-text">
+          <span class="univ-name">GALGOTIAS</span>
+          <span class="univ-sub">UNIVERSITY</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="exam-badge">
+          <div class="bi">📋</div>
+          <p>EXAM<br/>SCHEDULE</p>
+        </div>
+        <div class="date-chips">
+          <span class="chip">📅 20 June 2026</span>
+          <span class="chip">📅 21 June 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-tagline-row">
+      <div class="ht-line"></div>
+      <div class="ht-text">(CENTER FOR DISTANCE AND ONLINE)</div>
+      <div class="ht-line right"></div>
+    </div>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- NOTICE BANNER -->
+  <div class="notice-banner">
+    <div class="megaphone">📢</div>
+    <h2>⚡ IMPORTANT <em>NOTICE</em> <span class="live-badge">LIVE</span></h2>
+    <div class="pulse-ring"></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <p class="greeting">Dear Learners,</p>
+    <p class="message">This is to inform all <strong>MCA Semester 2</strong> students that the <strong>External Practical Examinations</strong> for <strong>Machine Learning with Python</strong> and <strong>Data Structures</strong> will be conducted on <span class="hl-date">20 and 21 June 2026.</span></p>
+    <p class="message">All students are instructed to attend the examination in their allotted slot on priority and without fail. Attendance in the external practical examination is <span class="hl-mandatory">mandatory</span>.</p>
+
+    <!-- DESKTOP TABLE -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Day</th><th>Timing</th><th>Program</th><th>Slot No.</th><th>Course Name</th><th>Zoom Link</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="d">20/06/2026</td><td class="dy">Saturday</td><td class="t">09:00 AM – 11:00 AM</td><td class="p">MCA</td><td><span class="slot s1">Slot 1</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Machine Learning with Python</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/84189941405" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">20/06/2026</td><td class="dy">Saturday</td><td class="t">11:00 AM – 01:00 PM</td><td class="p">MCA</td><td><span class="slot s1">Slot 1</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Data Structures</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/83037806375" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">20/06/2026</td><td class="dy">Saturday</td><td class="t">04:00 PM – 06:00 PM</td><td class="p">MCA</td><td><span class="slot s2">Slot 2</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Machine Learning with Python</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/84223348324" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">20/06/2026</td><td class="dy">Saturday</td><td class="t">06:00 PM – 08:00 PM</td><td class="p">MCA</td><td><span class="slot s2">Slot 2</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Data Structures</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/85623860572" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">21/06/2026</td><td class="dy">Sunday</td><td class="t">09:00 AM – 11:00 AM</td><td class="p">MCA</td><td><span class="slot s3">Slot 3</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Machine Learning with Python</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/82512370883" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">21/06/2026</td><td class="dy">Sunday</td><td class="t">11:00 AM – 01:00 PM</td><td class="p">MCA</td><td><span class="slot s3">Slot 3</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Data Structures</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/87897115874" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">21/06/2026</td><td class="dy">Sunday</td><td class="t">04:00 PM – 06:00 PM</td><td class="p">MCA</td><td><span class="slot s4">Slot 4</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Machine Learning with Python</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/89646234825" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+          <tr><td class="d">21/06/2026</td><td class="dy">Sunday</td><td class="t">06:00 PM – 08:00 PM</td><td class="p">MCA</td><td><span class="slot s4">Slot 4</span></td><td class="c">EXTERNAL PRACTICAL EXAM – Data Structures</td><td><a class="zoom-btn" href="https://us06web.zoom.us/j/89071765003" target="_blank" rel="noopener">📹 Join Zoom</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MOBILE CARDS (shown only on ≤600px) -->
+    <div class="mobile-cards">
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">20/06/2026</div><div class="ec-day">Saturday</div></div>
+          <div class="ec-slot"><span class="slot s1">Slot 1</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">09:00 AM – 11:00 AM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Machine Learning with Python</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/84189941405" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">20/06/2026</div><div class="ec-day">Saturday</div></div>
+          <div class="ec-slot"><span class="slot s1">Slot 1</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">11:00 AM – 01:00 PM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Data Structures</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/83037806375" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">20/06/2026</div><div class="ec-day">Saturday</div></div>
+          <div class="ec-slot"><span class="slot s2">Slot 2</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">04:00 PM – 06:00 PM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Machine Learning with Python</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/84223348324" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">20/06/2026</div><div class="ec-day">Saturday</div></div>
+          <div class="ec-slot"><span class="slot s2">Slot 2</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">06:00 PM – 08:00 PM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Data Structures</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/85623860572" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">21/06/2026</div><div class="ec-day">Sunday</div></div>
+          <div class="ec-slot"><span class="slot s3">Slot 3</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">09:00 AM – 11:00 AM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Machine Learning with Python</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/82512370883" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">21/06/2026</div><div class="ec-day">Sunday</div></div>
+          <div class="ec-slot"><span class="slot s3">Slot 3</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">11:00 AM – 01:00 PM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Data Structures</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/87897115874" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">21/06/2026</div><div class="ec-day">Sunday</div></div>
+          <div class="ec-slot"><span class="slot s4">Slot 4</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">04:00 PM – 06:00 PM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Machine Learning with Python</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/89646234825" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-card-header">
+          <div><div class="ec-date">21/06/2026</div><div class="ec-day">Sunday</div></div>
+          <div class="ec-slot"><span class="slot s4">Slot 4</span></div>
+        </div>
+        <div class="exam-card-body">
+          <div class="ec-row"><span class="ec-label">Time</span><span class="ec-val time">06:00 PM – 08:00 PM</span></div>
+          <div class="ec-row"><span class="ec-label">Program</span><span class="ec-val">MCA</span></div>
+          <div class="ec-row"><span class="ec-label">Course</span><span class="ec-val course">Data Structures</span></div>
+        </div>
+        <div class="exam-card-footer"><a class="zoom-btn-full" href="https://us06web.zoom.us/j/89071765003" target="_blank" rel="noopener">📹 Join Zoom Meeting</a></div>
+      </div>
+
+    </div><!-- /mobile-cards -->
+
+    <!-- NOTICE ITEMS -->
+    <div class="notices">
+      <div class="ni blue">
+        <div class="ico">📅</div>
+        <p>Students must attend their allotted slot. In case a student is unable to appear in the assigned slot due to a genuine reason, a slot change may be allowed only after obtaining <strong>prior approval</strong> from the respective Course Coordinator.</p>
+      </div>
+      <div class="ni amber">
+        <div class="ico">⚠️</div>
+        <p>No unauthorised slot change will be accepted. Students who remain absent without prior approval will be <strong>marked absent</strong>, and no further request will be entertained.</p>
+      </div>
+      <div class="ni green">
+        <div class="ico">🕐</div>
+        <p>Students must join the Zoom meeting <span class="ot">on time</span>.</p>
+      </div>
+    </div>
+  </div><!-- /body -->
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-arc"></div>
+    <div class="footer-inner">
+      <div class="f-left">
+        <div class="thanks">Thanks &amp; Regards,</div>
+        <div class="team">STUDENT SUPPORT TEAM</div>
+        <div class="uni">GALGOTIAS UNIVERSITY<br/>(CENTER FOR DISTANCE AND ONLINE)</div>
+      </div>
+      <div class="f-right">
+        <div class="f-logo-wrap"><img src="Galgotia.png" alt="Galgotias University"/></div>
+        <div class="credit-wrap">
+          <span class="credit-label">Crafted with ❤️</span>
+          <div class="credit">
+            <div class="credit-icon">✦</div>
+            <div class="credit-text">
+              <span class="designed-by">Designed by</span>
+              <span class="designer-name">Abhishek Raj</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /card -->
+
+<script>
+  /* Ripple on Zoom buttons */
+  const rs = document.createElement('style');
+  rs.textContent = `@keyframes ripple{to{transform:scale(4);opacity:0;}}.ripple-el{position:absolute;border-radius:50%;background:rgba(255,255,255,0.35);width:28px;height:28px;pointer-events:none;transform:scale(0);animation:ripple 0.5s linear;margin:-14px;}`;
+  document.head.appendChild(rs);
+  document.querySelectorAll('.zoom-btn,.zoom-btn-full').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const el = document.createElement('span');
+      el.className = 'ripple-el';
+      const r = btn.getBoundingClientRect();
+      el.style.left = (e.clientX - r.left) + 'px';
+      el.style.top  = (e.clientY - r.top)  + 'px';
+      btn.appendChild(el);
+      setTimeout(() => el.remove(), 520);
+    });
+  });
+
+  /* Staggered row/card entrance */
+  const items = [...document.querySelectorAll('tbody tr, .exam-card')];
+  items.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    el.style.transition = `opacity 0.38s ease ${i*0.07}s, transform 0.38s ease ${i*0.07}s`;
+    setTimeout(() => { el.style.opacity='1'; el.style.transform='translateY(0)'; }, 350 + i*70);
+  });
+
+  /* Notice items */
+  document.querySelectorAll('.ni').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-10px)';
+    el.style.transition = `opacity 0.38s ease ${0.6+i*0.1}s, transform 0.38s ease ${0.6+i*0.1}s`;
+    setTimeout(() => { el.style.opacity='1'; el.style.transform='translateX(0)'; }, 700 + i*100);
+  });
+</script>
+</body>
+</html>
